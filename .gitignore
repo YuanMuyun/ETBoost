@@ -1,0 +1,46 @@
+# ---- 依赖 ----
+node_modules/
+app/node_modules/
+
+# ---- 打包产物 ----
+dist/
+out/
+release/
+
+# ---- 大体积二进制（74MB sing-box / 12MB wgcf，用脚本自行下载）----
+bin/
+
+# ---- 第三方引擎运行时（外星仔版权二进制 + 内核驱动，不入库）----
+runtime/etalien/
+*.exe
+*.dll
+*.sys
+
+# ---- 编译中间产物 ----
+app/build/
+
+# ---- 备份文件 ----
+*.bak
+*.bak-*
+*.bak.*
+
+# ---- 运行时状态与凭据 ----
+resources/data/et_token.txt
+data/config.json
+runtime/etengine.pid
+runtime/etengine.meta.json
+runtime/etengine.state
+runtime/etengine.cfg
+runtime/acl_engine.enc
+runtime/stop.req
+runtime/*.log
+log/
+
+# ---- 通用 ----
+*.log
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store
+.env
+.env.*

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://cdn.cloudflare.steamstatic.com https://shared.akamai.steamstatic.com https://store.akamai.steamstatic.com; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src http://127.0.0.1:17800">
+<title>ETBoost 加速器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 标题栏 -->
+  <header class="tb">
+    <div class="brand">
+      <div class="logo"><img src="icon.png" alt=""></div>
+      <div class="bname">ET<b>BOOST</b></div>
+      <span class="pill-tag" id="verTag">PRO</span>
+    </div>
+    <div class="tb-drag"></div>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-3.6-3.6"/></svg>
+      <input id="q" placeholder="搜索游戏名称" spellcheck="false" autocomplete="off">
+    </div>
+    <div class="pill" id="pill"><i class="dot"></i><span id="pillTxt">未加速</span></div>
+    <div class="wb">
+      <button class="wbtn" id="btnMin" title="最小化"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button class="wbtn x" id="btnClose" title="隐藏到托盘"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </header>
+
+  <div class="shell">
+
+    <!-- 侧栏 -->
+    <nav class="nav" id="nav">
+      <button class="nv on" data-page="boost"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 10-12h-6l1-8Z"/></svg><span>加速</span></button>
+      <button class="nv" data-page="lib"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>游戏库</span></button>
+      <button class="nv" data-page="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .33 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.33 1.7 1.7 0 0 0-1 1.55V21a2 2 0 0 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .33-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 0 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.33-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 0 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v0a1.7 1.7 0 0 0 1.55 1H21a2 2 0 0 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg><span>设置</span></button>
+      <div class="nav-sp"></div>
+      <div class="nav-foot"><i class="ok"></i><span id="navStat">内核待命</span></div>
+    </nav>
+
+    <!-- 主区 -->
+    <main class="main">
+
+      <!-- 加速页 -->
+      <section class="page on" id="p-boost">
+        <div class="hero" id="hero">
+          <div class="hero-bg" id="heroBg"></div>
+          <div class="hero-mask"></div>
+          <div class="hero-glow"></div>
+          <div class="hero-body">
+            <div class="hero-tags">
+              <span class="tag" id="tagBoost"><i></i>待加速</span>
+              <span class="tag ghost" id="tagScope">仅游戏流量</span>
+              <span class="tag ghost" id="tagGpu"></span>
+            </div>
+            <h1 id="heroName">选择一款游戏</h1>
+            <p class="hero-sub" id="heroSub">从下方游戏库选择，或点右上角搜索</p>
+            <div class="metrics">
+              <div class="m"><small>上次加速</small><b id="mLast">—</b></div>
+              <div class="m"><small>加速区域</small><b id="mRegion">智能选择</b></div>
+            </div>
+            <div class="hero-act">
+              <button class="cta" id="cta">
+                <span class="cta-ring"></span>
+                <svg class="cta-ic" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 10-12h-6l1-8Z"/></svg>
+                <span id="ctaTxt">立 即 加 速</span>
+              </button>
+              <div class="cta-badges" id="ctaBadges"></div>
+            </div>
+          </div>
+          <div class="runpane" id="runPane">
+            <div class="rp-hd"><i class="pulse"></i><span>加速通道运行中</span><em id="rpUptime">00:00:00</em></div>
+            <div class="rp-grid">
+              <div><small>节点</small><b id="rpNode">—</b></div>
+              <div><small>区域</small><b id="rpRegion">—</b></div>
+              <div><small>模式</small><b id="rpMode">—</b></div>
+            </div>
+            <div class="rp-flow"><span>活跃连接</span><b id="rpFlow">0</b><i>个</i></div>
+          </div>
+        </div>
+        <div class="strip-wrap">
+          <div class="sh"><b>全部游戏</b><span id="stripCount">扫描中…</span></div>
+          <div class="strip" id="strip"></div>
+        </div>
+      </section>
+
+      <!-- 游戏库 -->
+      <section class="page" id="p-lib">
+        <div class="ph"><h2>游戏库</h2><span id="libCount"></span><button class="btn ghost sm" id="btnRescan">重新扫描</button></div>
+        <div class="libsteam" id="libSteam" style="display:none">
+          <i class="lsDot">!</i>
+          <div class="lsTxt"><b id="libSteamT">未检测到 Steam 账号</b><span id="libSteamS">请先打开 Steam 客户端登录你的账号，登录后这里会自动识别</span></div>
+          <button class="btn pri sm" id="libSteamBtn">我已登录，重新检测</button>
+        </div>
+        <div class="libgrid" id="libGrid"></div>
+      </section>
+
+      <!-- 设置 -->
+      <section class="page" id="p-set">
+        <div class="ph"><h2>设置</h2></div>
+        <div class="card">
+          <div class="sct">行为</div>
+          <div class="row"><div><b>关闭窗口时隐藏到托盘</b><small>加速不会中断</small></div><button class="sw on" id="swTray"></button></div>
+          <div class="row"><div><b>开机自动启动</b><small>随系统静默启动</small></div><button class="sw" id="swAuto"></button></div>
+          <div class="row"><div><b>加速成功后自动启动游戏</b><small>加速建立后自动拉起选中游戏</small></div><button class="sw on" id="swAutoGame"></button></div>
+        </div>
+        <div class="card">
+          <div class="sct">加速通道</div>
+          <div class="row"><div><b>内置引擎（备用）</b><small>sing-box · WARP 免费通道与自定义订阅节点，不依赖任何第三方软件</small></div><button class="sw" id="swEngineSb"></button></div>
+          <div class="row" id="rowEtEngine" style="display:none"><div><b>外星仔通道</b><small id="etEngNote">外星仔加速内核</small></div><button class="sw" id="swEngineEt"></button></div>
+          <div class="hint" style="margin-top:8px">默认使用外星仔通道（内核驱动 + 分流规则，线路由外星仔通道下发）；内置引擎为备用通道，提供 WARP 免费线路与自定义订阅节点。加速中切换请先停止加速。</div>
+        </div>
+        <div class="card">
+          <div class="sct">线路测速</div>
+          <div class="row"><div><b>智能选路</b><small id="pingNote">测试全部可用节点，一键选延迟最低的线路</small></div><button class="btn sm" id="btnPing">测速</button></div>
+          <div id="pingList" class="ping-list"></div>
+          <div class="hint" style="margin-top:8px">按当前加速通道实时探测线路延迟：外星仔通道测它下发的全部线路，内置引擎测 WARP 与订阅节点；手动选中的线路会固定保留，未手动选择时自动选中最优。</div>
+        </div>
+        <div class="card">
+          <div class="sct">Steam 账号</div>
+          <div class="row"><div><b id="stUser">未检测到 Steam</b><small id="stSub">读取本机 Steam 登录信息</small></div><b id="stCount" class="mono">—</b></div>
+          <div class="inline" style="margin-top:10px">
+            <button class="btn" id="btnSteamLogin">用 Steam 账号登录</button>
+            <button class="btn ghost sm" id="btnSteamRefresh">刷新状态</button>
+          </div>
+          <div class="field" style="margin-top:10px">
+            <input class="inp" id="stKey" type="password" placeholder="Steam Web API Key（可选，同步游戏库）" />
+            <button class="btn" id="btnSteam">绑定并同步</button>
+          </div>
+          <div class="hint" style="margin-top:8px">Key 免费申请：steamcommunity.com/dev/apikey。仅保存在本机用户目录，不上传。</div>
+        </div>
+        <div class="card">
+          <div class="sct">环境初始化</div>
+          <div class="row"><div><b>加速内核</b><small>外星仔通道 · 内核驱动</small></div><b id="envClient" class="mono">—</b></div>
+          <div class="row"><div><b>管理员权限</b><small>加速必须</small></div><b id="envAdmin" class="mono">—</b></div>
+          <div class="inline" style="margin-top:10px"><button class="btn" id="btnSetup">一键修复环境（驱动 · 引擎 · 账号）</button></div>
+        </div>
+        <div class="card">
+          <div class="sct">诊断</div>
+          <div class="row"><div><b>网络延迟</b><small id="kPingNote">点击下方立即测速</small></div><b id="kPing" class="mono">—</b></div>
+          <div class="row"><div><b>出口 IP</b><small id="kIpNote">当前网络出口</small></div><b id="kIp" class="mono">—</b></div>
+          <div class="row"><div><b>运行环境</b><small id="kEnv">—</small></div><b id="kAdmin" class="mono">—</b></div>
+          <div class="inline" style="margin-top:10px"><button class="btn" id="btnDiag">立即测速</button><button class="btn ghost" id="btnClear">清空日志</button></div>
+        </div>
+        <div class="card">
+          <div class="sct">运行日志</div>
+          <div class="log" id="logBox"></div>
+        </div>
+        <div class="card">
+          <div class="sct">关于</div>
+          <div class="row"><div><b>ETBoost</b><small id="abVer">—</small></div><b id="abCore" class="mono">—</b></div>
+          <div class="inline" style="margin-top:10px">
+            <button class="btn ghost sm" id="btnTerms">用户协议</button>
+            <button class="btn ghost sm" id="btnPrivacy">隐私政策</button>
+            <button class="btn ghost" id="btnQuitApp">退出程序</button>
+          </div>
+          <div class="hint" style="margin-top:8px">ETBoost 仅在本机修改网络路由，不采集、不上传任何个人数据。使用加速功能即表示你已阅读并同意上述条款。</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 右侧栏 -->
+    <aside class="side" id="side">
+      <div class="card timecard">
+        <div class="tc-hd"><span>已加速</span><i class="tc-badge">累计</i></div>
+        <div class="tc-num" id="tcTotal">0<small>小时</small></div>
+        <div class="tc-sub" id="tcToday">今日 0 分钟</div>
+        <div class="tc-bar"><i id="tcBar"></i></div>
+      </div>
+      <div class="card livecard" id="liveCard">
+        <div class="sct"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>实时状态</div>
+        <div class="live-row"><span>引擎</span><b id="lvEngine">待机</b></div>
+        <div class="live-row"><span>通道</span><b id="lvClient">—</b></div>
+        <div class="live-row"><span>分流接管</span><b id="lvSplit">—</b></div>
+        <div class="live-row"><span>本次时长</span><b id="lvUse" class="mono">00:00:00</b></div>
+      </div>
+      <div class="card toolcard">
+        <div class="sct"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.5 8-8 8s-8-3-8-8V7z"/></svg>游戏工具</div>
+        <div class="tgrid">
+          <button class="tile" data-act="diag"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><b>网络诊断</b><small>延迟 丢包 抖动</small></button>
+          <button class="tile" data-act="fix"><svg viewBox="0 0 24 24"><path d="M14 6l4 4-8 8H6v-4z"/><path d="M4 20h16"/></svg><b>一键修复</b><small>驱动 · 引擎 · 账号 · 网络</small></button>
+          <button class="tile" data-act="mem"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg><b>释放内存</b><small>回收占用进程</small></button>
+          <button class="tile" data-act="float"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h7"/></svg><b>悬浮窗</b><small id="floatState">已关闭</small></button>
+          <button class="tile" data-act="log"><svg viewBox="0 0 24 24"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5"/></svg><b>运行日志</b><small>排查连接问题</small></button>
+          <button class="tile" data-act="dir"><svg viewBox="0 0 24 24"><path d="M4 6h6l2 2h8v10H4z"/></svg><b>安装目录</b><small>配置与日志</small></button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="dlg" id="dlg">
+    <div class="dlg-box">
+      <div class="dlg-hd"><b id="dlgTitle">结果</b><i id="dlgClose">✕</i></div>
+      <div class="dlg-bd" id="dlgBody"></div>
+      <div class="dlg-ft"><button class="btn" id="dlgOk">知道了</button></div>
+    </div>
+  </div>
+
+
+  <!-- 首次启动引导 -->
+  <div class="ob" id="ob">
+    <div class="ob-box">
+      <div class="ob-hd"><b id="obTitle">欢迎使用 ETBoost</b><span id="obStep">1 / 3</span></div>
+      <div class="ob-bd" id="obBody"></div>
+      <div class="ob-ft">
+        <button class="btn ghost" id="obSkip">稍后再说</button>
+        <button class="btn" id="obNext">下一步</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <div class="ov" id="ov">
+    <div class="ov-box">
+      <div class="ov-spin"><i></i><i></i><i></i></div>
+      <div class="ov-txt" id="ovTxt">正在建立加速通道…</div>
+      <div class="ov-steps"><span class="st on" id="ov1">唤醒加速引擎</span><span class="st" id="ov2">申请最优线路</span><span class="st" id="ov3">建立加密隧道</span></div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

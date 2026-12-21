@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 215" width="460" height="215">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B2838"/>
+      <stop offset="55%" stop-color="#0E1620"/>
+      <stop offset="100%" stop-color="#16202E"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#66C0F4"/>
+      <stop offset="100%" stop-color="#2A475E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.3" cy="0.4" r="0.75">
+      <stop offset="0%" stop-color="#66C0F4" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#66C0F4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="460" height="215" fill="url(#g)"/>
+  <rect width="460" height="215" fill="url(#glow)"/>
+  <g transform="translate(52,58)">
+    <circle cx="46" cy="46" r="42" fill="url(#acc)"/>
+    <circle cx="46" cy="46" r="42" fill="none" stroke="#9ADAFF" stroke-opacity="0.45" stroke-width="1.5"/>
+    <path d="M29 60a10 10 0 1 0 9.6 12.9l14.6-6.1a9.5 9.5 0 1 0 3.1-18.6 9.5 9.5 0 0 0-8.9 6.2l-15.4-6.5A10 10 0 0 0 29 60z" fill="#0E1620" fill-opacity="0.9"/>
+    <circle cx="56" cy="48" r="4.2" fill="#0E1620"/>
+    <circle cx="34" cy="66" r="3.4" fill="#0E1620"/>
+  </g>
+  <text x="152" y="90" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="34" font-weight="700" fill="#EAF4FF" letter-spacing="2">STEAM</text>
+  <text x="152" y="122" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="15" fill="#7FA6C4" letter-spacing="1">商店 · 社区 · 下载加速</text>
+  <text x="152" y="152" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="13" fill="#5A7A94">未登录账面也可加速，不影响其他游戏</text>
+</svg>

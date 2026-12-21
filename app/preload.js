@@ -1,0 +1,22 @@
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('et', {
+  minimize: () => ipcRenderer.invoke('win:minimize'),
+  maximize: () => ipcRenderer.invoke('win:maximize'),
+  close: () => ipcRenderer.invoke('win:close'),
+  prefs: () => ipcRenderer.invoke('app:prefs'),
+  savePrefs: p => ipcRenderer.invoke('app:savePrefs', p),
+  autoStart: on => ipcRenderer.invoke('app:autoStart', on),
+  openExternal: u => ipcRenderer.invoke('app:openExternal', u),
+  relaunchAdmin: () => ipcRenderer.invoke('app:relaunchAdmin'),
+  authWindow: u => ipcRenderer.invoke('app:authWindow', u),
+  onAuthDone: cb => ipcRenderer.on('auth:done', (_e, k) => cb(k)),
+  launchGame: g => ipcRenderer.invoke('app:launchGame', g),
+  toggleFloat: () => ipcRenderer.invoke('app:toggleFloat'),
+  floatState: () => ipcRenderer.invoke('app:floatState'),
+  openDir: () => ipcRenderer.invoke('app:openDir'),
+  version: () => ipcRenderer.invoke('app:version'),
+  quit: () => ipcRenderer.invoke('app:quit'),
+  admin: () => ipcRenderer.invoke('app:admin'),
+  onWinState: cb => ipcRenderer.on('win:state', (_e, s) => cb(s)),
+  onStop: cb => ipcRenderer.on('cmd:stop', () => cb()),
+});

@@ -1,0 +1,294 @@
+{
+  "version": 1,
+  "games": [
+    {
+      "id": "pubg",
+      "name": "绝地求生 PUBG",
+      "tag": "射击",
+      "procs": [
+        "TslGame.exe",
+        "TslGame_BE.exe",
+        "ExecPubg.exe",
+        "pubg.exe"
+      ],
+      "domains": [
+        "pubg.com",
+        "pubgmobile.com",
+        "steamcommunity.com",
+        "steampowered.com"
+      ]
+    },
+    {
+      "id": "cs2",
+      "name": "反恐精英 2",
+      "tag": "射击",
+      "procs": [
+        "cs2.exe"
+      ],
+      "domains": [
+        "steampowered.com",
+        "steamcommunity.com",
+        "valve.net",
+        "valvesoftware.com"
+      ]
+    },
+    {
+      "id": "apex",
+      "name": "Apex 英雄",
+      "tag": "射击",
+      "procs": [
+        "r5apex.exe",
+        "r5apex_dx12.exe"
+      ],
+      "domains": [
+        "ea.com",
+        "easyanticheat.net",
+        "respawn.com",
+        "eaassets-a.akamaihd.net"
+      ]
+    },
+    {
+      "id": "valorant",
+      "name": "无畏契约",
+      "tag": "射击",
+      "procs": [
+        "VALORANT-Win64-Shipping.exe",
+        "RiotClientServices.exe"
+      ],
+      "domains": [
+        "riotgames.com",
+        "riotcdn.net",
+        "playvalorant.com"
+      ]
+    },
+    {
+      "id": "naraka",
+      "name": "永劫无间",
+      "tag": "动作",
+      "procs": [
+        "NarakaBladepoint.exe",
+        "NarakaBladepointSteam.exe"
+      ],
+      "domains": [
+        "naraka.wanmei.com",
+        "wanmei.com",
+        "dlied1.qq.com"
+      ]
+    },
+    {
+      "id": "genshin",
+      "name": "原神",
+      "tag": "RPG",
+      "procs": [
+        "GenshinImpact.exe",
+        "Yuanshen.exe"
+      ],
+      "domains": [
+        "mihoyo.com",
+        "hoyoverse.com",
+        "yuanshen.com"
+      ]
+    },
+    {
+      "id": "starrail",
+      "name": "崩坏：星穹铁道",
+      "tag": "RPG",
+      "procs": [
+        "StarRail.exe"
+      ],
+      "domains": [
+        "hoyoverse.com",
+        "mihoyo.com",
+        "starrail.hoyoverse.com"
+      ]
+    },
+    {
+      "id": "delta",
+      "name": "三角洲行动",
+      "tag": "射击",
+      "procs": [
+        "DeltaForceClient-Win64-Shipping.exe"
+      ],
+      "domains": [
+        "playdeltaforce.com",
+        "qq.com",
+        "tencent.com"
+      ]
+    },
+    {
+      "id": "warthunder",
+      "name": "战争雷霆",
+      "tag": "载具",
+      "procs": [
+        "aces.exe",
+        "launcher.exe"
+      ],
+      "domains": [
+        "gaijin.net",
+        "warthunder.com",
+        "gss.gaijin.net"
+      ]
+    },
+    {
+      "id": "dota2",
+      "name": "Dota 2",
+      "tag": "MOBA",
+      "procs": [
+        "dota2.exe"
+      ],
+      "domains": [
+        "steampowered.com",
+        "valve.net",
+        "steamcommunity.com"
+      ]
+    },
+    {
+      "id": "lol",
+      "name": "英雄联盟",
+      "tag": "MOBA",
+      "procs": [
+        "League of Legends.exe",
+        "LeagueClient.exe",
+        "LeagueClientUx.exe"
+      ],
+      "domains": [
+        "riotgames.com",
+        "leagueoflegends.com",
+        "qq.com",
+        "tencent.com"
+      ]
+    },
+    {
+      "id": "tarkov",
+      "name": "逃离塔科夫",
+      "tag": "射击",
+      "procs": [
+        "EscapeFromTarkov.exe",
+        "BattlEye.exe"
+      ],
+      "domains": [
+        "escapefromtarkov.com",
+        "battleye.com"
+      ]
+    },
+    {
+      "id": "cod",
+      "name": "使命召唤",
+      "tag": "射击",
+      "procs": [
+        "cod.exe",
+        "ModernWarfare.exe",
+        "sp23-cod.exe"
+      ],
+      "domains": [
+        "callofduty.com",
+        "activision.com",
+        "demonware.net"
+      ]
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "tag": "生存",
+      "procs": [
+        "RustClient.exe"
+      ],
+      "domains": [
+        "rust.facepunch.com",
+        "facepunch.com",
+        "steampowered.com"
+      ]
+    },
+    {
+      "id": "gta5",
+      "name": "GTA V / 线上",
+      "tag": "开放世界",
+      "procs": [
+        "GTA5.exe",
+        "PlayGTAV.exe"
+      ],
+      "domains": [
+        "rockstargames.com",
+        "rockstarwarehouse.com",
+        "take2games.com"
+      ]
+    },
+    {
+      "id": "ff14",
+      "name": "最终幻想 XIV",
+      "tag": "MMORPG",
+      "procs": [
+        "ffxiv_dx11.exe",
+        "ffxiv.exe"
+      ],
+      "domains": [
+        "square-enix.com",
+        "ffxiv.com",
+        "finalfantasyxiv.com"
+      ]
+    },
+    {
+      "id": "wow",
+      "name": "魔兽世界",
+      "tag": "MMORPG",
+      "procs": [
+        "Wow.exe",
+        "WowClassic.exe"
+      ],
+      "domains": [
+        "blizzard.com",
+        "battle.net",
+        "worldofwarcraft.com"
+      ]
+    },
+    {
+      "id": "diablo4",
+      "name": "暗黑破坏神 IV",
+      "tag": "ARPG",
+      "procs": [
+        "Diablo IV.exe"
+      ],
+      "domains": [
+        "blizzard.com",
+        "battle.net"
+      ]
+    },
+    {
+      "id": "steam",
+      "name": "Steam 商店 / 下载",
+      "tag": "平台",
+      "procs": [
+        "steam.exe",
+        "steamwebhelper.exe"
+      ],
+      "domains": [
+        "steampowered.com",
+        "steamcommunity.com",
+        "steamstatic.com",
+        "steamcontent.com",
+        "akamaihd.net"
+      ]
+    },
+    {
+      "id": "epic",
+      "name": "Epic Games",
+      "tag": "平台",
+      "procs": [
+        "EpicGamesLauncher.exe",
+        "EpicWebHelper.exe"
+      ],
+      "domains": [
+        "epicgames.com",
+        "unrealengine.com",
+        "epicgames.dev"
+      ]
+    },
+    {
+      "id": "custom",
+      "name": "自定义进程",
+      "tag": "自定义",
+      "procs": [],
+      "domains": []
+    }
+  ]
+}

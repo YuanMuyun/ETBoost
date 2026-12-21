@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;cursor:default}
+html,body{background:transparent;overflow:hidden}
+.w{
+  width:176px;height:62px;border-radius:16px;display:flex;align-items:center;gap:11px;
+  padding:0 14px;-webkit-app-region:drag;position:relative;
+  background:linear-gradient(135deg,rgba(24,22,36,.94),rgba(16,14,26,.94));
+  border:1px solid rgba(167,139,250,.22);
+  box-shadow:0 8px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter:blur(16px);font-family:"HarmonyOS Sans SC","Microsoft YaHei UI",sans-serif;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:#5b5b6e;flex:0 0 auto;box-shadow:0 0 0 0 rgba(52,211,153,.5);transition:.3s}
+.dot.on{background:#34D399;animation:pulse 2s infinite}
+.dot.mid{background:#FBBF24}
+.dot.bad{background:#F87171}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.45)}70%{box-shadow:0 0 0 7px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.col{flex:1;min-width:0}
+.ms{font-size:19px;font-weight:700;color:#EDEAF6;letter-spacing:-.4px;line-height:1.1;font-variant-numeric:tabular-nums}
+.ms small{font-size:10px;font-weight:500;color:#8a8598;margin-left:2px;letter-spacing:0}
+.lb{font-size:9.5px;color:#7d7890;margin-top:3px;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x{position:absolute;top:5px;right:7px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+   color:#6d687d;font-size:12px;line-height:1;-webkit-app-region:no-drag;opacity:0;transition:.15s}
+.w:hover .x{opacity:1}
+.x:hover{background:rgba(248,113,113,.18);color:#F87171}
+</style></head>
+<body>
+<div class="w">
+  <div class="dot" id="dot"></div>
+  <div class="col">
+    <div class="ms" id="ms">--<small>ms</small></div>
+    <div class="lb" id="lb">未加速</div>
+  </div>
+  <div class="x" id="x">✕</div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+$("#x").onclick = () => window.fw && fw.close();
+let running = false, nodeAddr = "", eng = "";
+async function tick() {
+  try {
+    const st = await fetch("http://127.0.0.1:17800/api/state").then(r => r.json());
+    running = !!(st && st.running);
+    nodeAddr = (st && st.node) ? String(st.node) : "";
+    eng = (st && st.engine) || "";
+  } catch { running = false; nodeAddr = ""; }
+  let host = "119.29.29.29", port = 53;
+  if (running) {
+    const m = /^\[?([^\]]+?)\]?:(\d+)$/.exec(nodeAddr || "");
+    if (m) { host = m[1]; port = parseInt(m[2], 10) || 443; }
+  }
+  let ms = null;
+  try {
+    const r = await fetch("http://127.0.0.1:17800/api/ping", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ host, port }),
+    }).then(x => x.json());
+    if (r && r.ok && typeof r.ms === "number") ms = r.ms;
+  } catch {}
+  const d = $("#dot");
+  d.className = "dot";
+  if (ms === null) { d.classList.add("bad"); $("#ms").innerHTML = "--<small>ms</small>"; }
+  else {
+    d.classList.add(ms < 120 ? "on" : ms < 300 ? "mid" : "bad");
+    $("#ms").innerHTML = ms + "<small>ms</small>";
+  }
+  $("#lb").textContent = running ? (eng === "et" ? "加速中 · ET" : "加速中 · 内置") : "未加速 · 直连";
+}
+tick();
+setInterval(tick, 2500);
+</script>
+</body></html>
