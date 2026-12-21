@@ -20,7 +20,7 @@
 
 ## Install & Uninstall
 
-**Install:** run `ETBoost-Setup-1.0.0.exe` (NSIS; defaults to `C:\Program Files\ETBoost`, creates desktop and Start Menu shortcuts). The installer requires administrator rights (UAC). First launch runs the environment check and repairs driver, credentials and split rules automatically.
+**Install:** download the latest installer from [Releases](https://github.com/YuanMuyun/ETBoost/releases/latest) and run it (currently `ETBoost-Setup-1.0.1.exe`; NSIS; defaults to `C:\Program Files\ETBoost`, creates desktop and Start Menu shortcuts). The installer requires administrator rights (UAC). First launch runs the environment check and repairs driver, credentials and split rules automatically.
 
 **Uninstall:** use Windows Settings → Apps → Installed apps, the Start Menu uninstall entry, or run `Uninstall ETBoost.exe` in the install directory. The uninstaller removes the program files and user data (`%APPDATA%\ETBoost`).
 
@@ -70,7 +70,7 @@ npx electron-builder --win --dir
 node build-prepack.cjs
 ```
 
-The first builder command prepares the unpacked app at `E:\etboost\dist\win-unpacked`; `build-prepack.cjs` then packages it into the NSIS installer `E:\etboost\dist\ETBoost-Setup-1.0.0.exe`.
+The first builder command prepares the unpacked app at `E:\etboost\dist\win-unpacked`; `build-prepack.cjs` then packages it into the NSIS installer `E:\etboost\dist\ETBoost-Setup-<version>.exe` (the version comes from `app/package.json`).
 
 ## Limitations
 

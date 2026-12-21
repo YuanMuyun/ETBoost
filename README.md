@@ -22,7 +22,7 @@
 
 ### 安装
 
-1. 运行 `ETBoost-Setup-1.0.0.exe`（NSIS 安装包，默认安装到 `C:\Program Files\ETBoost`，可选安装目录，创建桌面与开始菜单快捷方式）
+1. 从 [Releases](https://github.com/YuanMuyun/ETBoost/releases/latest) 下载最新安装包并运行（当前为 `ETBoost-Setup-1.0.1.exe`；NSIS 安装包，默认安装到 `C:\Program Files\ETBoost`，可选安装目录，创建桌面与开始菜单快捷方式）
 2. 安装过程需要管理员权限，按提示确认 UAC
 3. 首次启动会自动进行环境自检并补齐驱动、凭证与分流规则；也可在设置页点「一键修复环境」
 4. 选择游戏 → 选择线路（或保持自动选最优）→ 点「立即加速」
@@ -75,7 +75,7 @@ cd E:\etboost\app
 npm install
 # 准备未打包的应用目录 E:\etboost\dist\win-unpacked
 npx electron-builder --win --dir
-# 生成安装包 E:\etboost\dist\ETBoost-Setup-1.0.0.exe
+# 生成安装包 E:\etboost\dist\ETBoost-Setup-<version>.exe（版本号取自 app/package.json）
 node build-prepack.cjs
 ```
 

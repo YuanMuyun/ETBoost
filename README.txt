@@ -4,7 +4,7 @@ ETBoost 游戏加速器 · 使用说明
 ETBoost 是一款 Windows 游戏加速器：选择游戏，一键加速，按游戏进程分流。默认使用外星仔加速通道（内核驱动 + 订阅节点），内置 sing-box（Cloudflare WARP 免费通道）作为备用通道。
 
 二、安装
-1. 运行安装包 ETBoost-Setup-1.0.0.exe（NSIS 安装程序，默认安装到 C:\Program Files\ETBoost，需要管理员权限）。
+1. 运行最新安装包（当前 ETBoost-Setup-1.0.1.exe，下载见 GitHub Releases 页；NSIS 安装程序，默认安装到 C:\Program Files\ETBoost，需要管理员权限）。
 2. 首次启动会自动做环境自检并补齐驱动、凭证与分流规则；也可在设置页点「一键修复环境」。
 3. 在游戏库选择游戏，测速选线或保持自动选最优，点「立即加速」。
 
@@ -34,4 +34,4 @@ ETBoost 是一款 Windows 游戏加速器：选择游戏，一键加速，按游
 在 Windows「设置 → 应用 → 已安装的应用」或开始菜单卸载入口卸载，也可运行安装目录下的 Uninstall ETBoost.exe。卸载程序会移除安装目录中的程序文件与用户数据（%APPDATA%\ETBoost）。内核驱动 C:\Windows\System32\wxrjsqxyz.sys、wxrjsqxyz 驱动服务和 EtaAccNet 防火墙规则不随卸载移除；彻底清除可在管理员 PowerShell 执行：sc.exe stop wxrjsqxyz；sc.exe delete wxrjsqxyz；Remove-Item -Force C:\Windows\System32\wxrjsqxyz.sys；netsh advfirewall firewall delete rule name=EtaAccNet
 
 七、开发构建
-在 E:\etboost\app 下：npm install；npx electron-builder --win --dir；node build-prepack.cjs。生成 E:\etboost\dist\ETBoost-Setup-1.0.0.exe。
+在 E:\etboost\app 下：npm install；npx electron-builder --win --dir；node build-prepack.cjs。生成 E:\etboost\dist\ETBoost-Setup-<version>.exe（版本号取自 app/package.json）。
